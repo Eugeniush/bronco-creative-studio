@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1440">
+<title>Creative Studio — Summer Sale 30s CTV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&family=Inter:wght@400;500&family=Oswald:wght@500&family=Inria+Serif&family=Orbitron:wght@500&family=Comic+Relief&family=DM+Sans:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20,400,0,0" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --porcelain-900: #fcfcf9;
+    --gray-25: #fdfdfd;
+    --gray-50: #fafafa;
+    --gray-100: #f5f5f5;
+    --gray-200: #e9eaeb;
+    --gray-300: #d5d7da;
+    --gray-500: #717680;
+    --gray-600: #535862;
+    --gray-900: #181d27;
+    --olive-25: #fefefe;
+    --olive-50: #eaeed9;
+    --olive-100: #d7deb8;
+    --olive-400: #84974b;
+    --olive-600: #505d2f;
+    --blue-100: #d1e9ff;
+    --blue-400: #53b1fd;
+    --blue-600: #1570ef;
+    --warning-100: #fef0c7;
+    --warning-400: #fdb022;
+    --warning-600: #dc6803;
+    --error-500: #f04438;
+    --primary-25: #fefefe;
+  }
+
+  body {
+    font-family: 'Roboto', sans-serif;
+    background: var(--porcelain-900);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%;
+    height: 64px;
+    background: var(--porcelain-900);
+    border-bottom: 1px solid var(--gray-200);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 24px;
+    z-index: 100;
+  }
+  .header-left {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+  .header-center {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+  .header-title {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 20px;
+    color: var(--gray-900);
+  }
+  .icon-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    border-radius: 6px;
+    cursor: pointer;
+    color: var(--gray-600);
+    transition: background 0.15s;
+  }
+  .icon-btn:hover { background: var(--gray-100); }
+  .icon-btn .material-symbols-rounded { font-size: 16px; }
+  .header-divider {
+    width: 1px; height: 24px;
+    background: var(--gray-300);
+    flex-shrink: 0;
+  }
+  .undo-redo { display: flex; gap: 4px; }
+  .btn-preview {
+    display: flex; align-items: center; gap: 4px;
+    padding: 10px 16px 10px 8px;
+    border: 1px solid var(--olive-100);
+    border-radius: 8px;
+    background: var(--gray-25);
+    font-size: 14px; font-weight: 500; line-height: 20px;
+    color: var(--olive-600);
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .btn-preview:hover { background: var(--olive-50); }
+  .btn-preview .material-symbols-rounded { font-size: 20px; }
+  .btn-ghost {
+    display: flex; align-items: center; gap: 4px;
+    padding: 10px 16px 10px 8px;
+    border-radius: 8px;
+    background: transparent;
+    border: none;
+    font-size: 14px; font-weight: 500; line-height: 20px;
+    color: var(--olive-600);
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .btn-ghost:hover { background: var(--gray-100); }
+  .btn-ghost .material-symbols-rounded { font-size: 20px; }
+  .btn-primary {
+    padding: 10px 16px;
+    border-radius: 8px;
+    background: var(--olive-600);
+    border: none;
+    font-size: 14px; font-weight: 500; line-height: 20px;
+    color: white;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .btn-primary:hover { background: #3d4724; }
+  .home-icon .material-symbols-rounded { font-size: 20px; color: var(--gray-600); }
+
+  /* ── BODY ── */
+  .body {
+    margin-top: 64px;
+    display: flex;
+    min-height: calc(100vh - 64px);
+    background: var(--gray-100);
+  }
+
+  /* ── SIDEBAR ── */
+  .sidebar {
+    width: 310px;
+    flex-shrink: 0;
+    background: var(--primary-25);
+    border-right: 1px solid var(--gray-100);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    overflow-y: auto;
+  }
+  .sidebar-title {
+    font-size: 16px; font-weight: 500; line-height: 24px;
+    color: #000;
+  }
+  .section { display: flex; flex-direction: column; gap: 8px; }
+  .section-label {
+    font-size: 12px; font-weight: 500; line-height: 16px;
+    color: var(--gray-500);
+  }
+
+  /* Layout segmented control */
+  .seg-group {
+    display: flex;
+    border-radius: 8px;
+    overflow: hidden;
+    gap: 1px;
+    background: var(--gray-200);
+  }
+  .seg-btn {
+    flex: 1;
+    display: flex; align-items: center; justify-content: center;
+    padding: 8px 16px;
+    background: var(--gray-100);
+    cursor: pointer;
+    border: none;
+    transition: background 0.15s;
+  }
+  .seg-btn.active { background: var(--gray-200); }
+  .seg-btn:hover:not(.active) { background: #ececec; }
+  .seg-btn .material-symbols-rounded { font-size: 16px; color: var(--gray-600); }
+
+  /* Background color input */
+  .color-input-row {
+    display: flex; align-items: center; gap: 8px;
+    padding: 10px 8px 10px 12px;
+    border: 1px solid var(--gray-300);
+    border-radius: 8px;
+    background: white;
+  }
+  .color-swatch {
+    width: 20px; height: 20px;
+    border-radius: 2px;
+    background: #D7DEB8;
+    flex-shrink: 0;
+  }
+  .color-value {
+    font-size: 14px; color: var(--gray-900);
+    flex: 1;
+  }
+
+  /* Images section */
+  .images-heading {
+    display: flex; align-items: center; gap: 4px;
+  }
+  .images-counter {
+    background: var(--gray-100);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 12px; font-weight: 500; line-height: 16px;
+    color: var(--gray-600);
+  }
+  .images-grid { display: flex; flex-direction: column; gap: 4px; }
+  .images-row { display: flex; gap: 4px; }
+  .img-cell {
+    flex: 1;
+    aspect-ratio: 1;
+    border: 1px solid var(--gray-200);
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+    position: relative;
+    background: white;
+  }
+  .img-cell.add-cell {
+    border-color: var(--olive-100);
+    background: #f5f7ee;
+    cursor: pointer;
+  }
+  .img-cell.add-cell:hover { background: #eaeed9; }
+  .img-cell .material-symbols-rounded { font-size: 20px; color: var(--gray-500); }
+  .img-cell img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
+  .img-cell .logo-overlay {
+    position: relative; z-index: 1;
+    display: flex; align-items: center; gap: 4px;
+  }
+  .logo-text {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
+    font-size: 11px;
+    color: #170f49;
+    white-space: nowrap;
+  }
+
+  /* Text styles */
+  .text-grid { display: flex; flex-direction: column; gap: 4px; flex: 1; }
+  .text-row { display: flex; gap: 4px; min-height: 48px; }
+  .text-cell {
+    flex: 1;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 4px;
+    background: var(--gray-100);
+    cursor: pointer;
+    transition: background 0.15s;
+    font-size: 16px;
+    color: black;
+  }
+  .text-cell:hover { background: var(--gray-200); }
+  .text-cell.active { background: var(--gray-200); }
+
+  /* QR toggle */
+  .qr-row {
+    display: flex; align-items: center; gap: 8px;
+  }
+  .qr-label {
+    flex: 1;
+    font-size: 12px; font-weight: 500; line-height: 16px;
+    color: var(--gray-500);
+  }
+  .toggle {
+    width: 36px; height: 20px;
+    background: var(--gray-200);
+    border-radius: 9999px;
+    padding: 3px;
+    cursor: pointer;
+    display: flex; align-items: center;
+    transition: background 0.2s;
+    flex-shrink: 0;
+  }
+  .toggle.on { background: var(--olive-600); justify-content: flex-end; }
+  .toggle-thumb {
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: white;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.15);
+  }
+
+  /* ── MAIN CONTENT ── */
+  .main {
+    flex: 1;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  /* Video frame */
+  .video-frame-wrapper {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    flex-shrink: 0;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .video-frame {
+    background: #fff6b2;
+    border-radius: 8px;
+    width: 100%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: stretch;
+  }
+  .instagram-post {
+    /* ~9/16 * 9/16 of width = keeps square-ish post proportional */
+    width: calc(100% * 9 / 25);
+    flex-shrink: 0;
+    position: relative;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .instagram-post img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+  }
+  .video-content {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    flex: 1;
+    justify-content: center;
+  }
+  .brand-logo {
+    height: 40px;
+  }
+  .brand-logo img { height: 100%; width: auto; }
+  .video-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    line-height: 24px;
+    color: #004d82;
+  }
+
+  /* Alert */
+  .alert {
+    background: var(--gray-50);
+    border: 1px solid var(--gray-200);
+    border-radius: 8px;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .alert .material-symbols-rounded { font-size: 20px; color: var(--gray-500); flex-shrink: 0; }
+  .alert-text {
+    font-size: 14px; line-height: 20px; color: var(--gray-900);
+  }
+
+  /* Timeline */
+  .timeline-panel {
+    background: var(--primary-25);
+    border-radius: 8px;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex-shrink: 0;
+    position: relative;
+  }
+  .timeline-actions {
+    display: flex; align-items: center; gap: 16px;
+  }
+  .timeline-actions-left { display: flex; align-items: center; gap: 16px; flex: 1; }
+  .time-display {
+    display: flex; gap: 4px;
+    font-size: 14px; line-height: 20px;
+    white-space: nowrap;
+  }
+  .time-current { color: var(--gray-900); }
+  .time-total { color: var(--gray-500); }
+  .btn-split {
+    display: flex; align-items: center; gap: 4px;
+    padding: 4px 8px 4px 4px;
+    border-radius: 4px;
+    border: none; background: transparent;
+    font-size: 12px; font-weight: 500; line-height: 16px;
+    color: var(--olive-600);
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .btn-split:hover { background: var(--gray-100); }
+  .btn-split .material-symbols-rounded { font-size: 16px; }
+
+  /* Timeline ruler */
+  .timeline-ruler {
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    gap: 0;
+    width: 100%;
+  }
+  .ruler-label {
+    font-size: 12px; line-height: 16px;
+    color: var(--gray-500);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .ruler-spacer { flex: 1; }
+  .ruler-ticks {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    position: relative;
+    height: 16px;
+  }
+  .ruler-inner {
+    display: flex; align-items: center;
+    width: 100%;
+    gap: 0;
+    justify-content: space-between;
+    padding: 0 2px;
+  }
+  .tick-group { display: flex; align-items: center; gap: 0; flex: 1; justify-content: space-between; }
+  .ruler-mark {
+    width: 1px; height: 4px;
+    background: #d9d9d9;
+    flex-shrink: 0;
+  }
+  .ruler-time {
+    font-size: 12px; line-height: 16px;
+    color: var(--gray-500);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* Timing line */
+  .timing-line {
+    background: var(--gray-50);
+    border-top: 1px solid var(--gray-200);
+    border-bottom: 1px solid var(--gray-200);
+    height: 72px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 4px 0 12px;
+    border-radius: 0;
+    position: relative;
+  }
+  .layer-row { display: flex; height: 24px; flex-shrink: 0; }
+  .layer-chip {
+    display: flex; align-items: center; gap: 4px;
+    padding: 4px;
+    border-radius: 4px;
+    border-width: 1px;
+    border-style: solid;
+    flex-shrink: 0;
+    max-width: 100%;
+    overflow: hidden;
+  }
+  .layer-chip.blue {
+    background: var(--blue-100);
+    border-color: var(--blue-600);
+    width: 125px;
+  }
+  .layer-chip.warning {
+    background: var(--warning-100);
+    border-color: var(--warning-600);
+    width: 101px;
+    margin-left: 140px;
+  }
+  .layer-chip.green {
+    background: #f5f7ee;
+    border-color: var(--olive-600);
+    width: 756px;
+    margin-left: 70px;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+  }
+  .layer-chip.green::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 6px,
+      rgba(80,93,47,0.06) 6px,
+      rgba(80,93,47,0.06) 8px
+    );
+  }
+  .resize-handle {
+    width: 2px; height: 12px;
+    border-radius: 8px;
+    flex-shrink: 0;
+  }
+  .resize-blue { background: var(--blue-400); }
+  .resize-warning { background: var(--warning-400); }
+  .resize-green { background: var(--olive-400); }
+  .layer-icon { font-size: 16px; flex-shrink: 0; }
+  .layer-icon .material-symbols-rounded { font-size: 16px; color: var(--gray-900); }
+  .layer-text {
+    font-size: 11px; line-height: 16px;
+    color: var(--gray-900);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    flex: 1;
+    min-width: 0;
+  }
+
+  /* Clips row */
+  .clips-row {
+    display: flex; align-items: center; gap: 8px;
+    flex-shrink: 0;
+  }
+  .clip-chip {
+    display: flex; align-items: center; gap: 4px;
+    padding: 4px 8px;
+    border-radius: 8px;
+    border: 1px solid;
+    height: 100%;
+    cursor: pointer;
+    transition: background 0.15s;
+    white-space: nowrap;
+  }
+  .clip-chip.active {
+    background: var(--olive-50);
+    border-color: var(--olive-600);
+  }
+  .clip-chip.inactive {
+    background: var(--primary-25);
+    border-color: var(--olive-100);
+  }
+  .clip-thumb {
+    width: 20px; height: 20px;
+    border-radius: 2px;
+    overflow: hidden;
+    flex-shrink: 0;
+    position: relative;
+  }
+  .clip-thumb img {
+    width: 100%; height: 100%; object-fit: cover;
+    position: absolute; inset: 0;
+  }
+  .clip-name {
+    font-size: 14px; font-weight: 500; line-height: 20px;
+    color: var(--olive-600);
+  }
+  .clip-more .material-symbols-rounded { font-size: 16px; color: var(--gray-500); }
+  .btn-add-clip {
+    display: flex; align-items: center; gap: 4px;
+    padding: 8px 16px 8px 8px;
+    border: 1px solid var(--olive-100);
+    border-radius: 8px;
+    background: var(--gray-25);
+    font-size: 14px; font-weight: 500; line-height: 20px;
+    color: var(--olive-600);
+    cursor: pointer;
+    transition: background 0.15s;
+    white-space: nowrap;
+  }
+  .btn-add-clip:hover { background: var(--olive-50); }
+  .btn-add-clip .material-symbols-rounded { font-size: 20px; }
+
+  /* Playhead marker */
+  .playhead {
+    position: absolute;
+    left: 8px;
+    top: 60px;
+    width: 6px;
+    height: 80px;
+    border-radius: 9999px;
+    background: var(--error-500);
+    border: 2px solid var(--primary-25);
+    z-index: 10;
+    pointer-events: none;
+  }
+
+  /* Ruler full-width layout */
+  .ruler-full {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    overflow: hidden;
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--gray-500);
+    position: relative;
+  }
+  .ruler-segments {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    justify-content: space-between;
+  }
+  .ruler-segment {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex: 1;
+  }
+  .ruler-segment:last-child { flex: 0 0 auto; }
+
+  /* Home icon style */
+  .home-icon { cursor: pointer; color: var(--gray-600); }
+  .home-icon .material-symbols-rounded { font-size: 20px; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-left">
+    <span class="home-icon icon-btn">
+      <span class="material-symbols-rounded">home</span>
+    </span>
+    <div class="header-divider"></div>
+    <div class="undo-redo">
+      <button class="icon-btn" title="Undo">
+        <span class="material-symbols-rounded">undo</span>
+      </button>
+      <button class="icon-btn" title="Redo">
+        <span class="material-symbols-rounded">redo</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="header-center">
+    <span class="header-title">Summer Sale — 30s CTV</span>
+    <button class="icon-btn">
+      <span class="material-symbols-rounded">edit</span>
+    </button>
+  </div>
+
+  <div class="header-right">
+    <button class="btn-preview">
+      <span class="material-symbols-rounded">play_arrow</span>
+      Preview
+    </button>
+    <div class="header-divider"></div>
+    <div style="display:flex;gap:10px;align-items:center">
+      <button class="btn-ghost">
+        <span class="material-symbols-rounded">save</span>
+        Save Draft
+      </button>
+      <button class="btn-primary">Publish</button>
+    </div>
+  </div>
+</header>
+
+<!-- BODY -->
+<div class="body">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-title">Project Settings</div>
+
+    <!-- Layout -->
+    <div class="section">
+      <div class="section-label">Layout</div>
+      <div class="seg-group">
+        <button class="seg-btn active" title="Left">
+          <span class="material-symbols-rounded">format_image_left</span>
+        </button>
+        <button class="seg-btn" title="Center">
+          <span class="material-symbols-rounded">format_image_center</span>
+        </button>
+        <button class="seg-btn" title="Right">
+          <span class="material-symbols-rounded">format_image_right</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Background Color -->
+    <div class="section">
+      <div class="section-label">Background Color</div>
+      <div class="color-input-row">
+        <div class="color-swatch"></div>
+        <span class="color-value">#D7DEB8</span>
+      </div>
+    </div>
+
+    <!-- Images -->
+    <div class="section">
+      <div class="images-heading" style="height:24px;display:flex;align-items:center;gap:4px">
+        <span class="section-label" style="margin:0">Images</span>
+        <div class="images-counter">32</div>
+      </div>
+      <div class="images-grid">
+        <div class="images-row">
+          <div class="img-cell add-cell">
+            <span class="material-symbols-rounded">add</span>
+          </div>
+          <div class="img-cell" style="background:#f0f4ff">
+            <div class="logo-overlay">
+              <span style="font-family:'DM Sans',sans-serif;font-weight:700;font-size:11px;color:#170f49">☁ Cloudly</span>
+            </div>
+          </div>
+          <div class="img-cell" style="background:#f5f5f5">
+            <div class="logo-overlay">
+              <span style="font-family:'DM Sans',sans-serif;font-weight:700;font-size:11px;color:#170f49">⚡ Startup</span>
+            </div>
+          </div>
+        </div>
+        <div class="images-row">
+          <div class="img-cell" style="background:#f0f8ff">
+            <div class="logo-overlay">
+              <span style="font-family:'DM Sans',sans-serif;font-weight:700;font-size:11px;color:#170f49">🌊 Techlify</span>
+            </div>
+          </div>
+          <div class="img-cell" style="background:#fff8f0">
+            <div class="logo-overlay">
+              <span style="font-family:'DM Sans',sans-serif;font-weight:700;font-size:11px;color:#170f49">🏗 Architect</span>
+            </div>
+          </div>
+          <div class="img-cell" style="background:#fff6b2">
+            <div class="logo-overlay">
+              <span style="font-family:'DM Sans',sans-serif;font-weight:700;font-size:15px;color:#004d82;font-style:italic">hiya</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Text Styles -->
+    <div class="section" style="flex:0 0 auto">
+      <div class="section-label">Text</div>
+      <div class="text-grid">
+        <div class="text-row">
+          <div class="text-cell" style="font-family:'Roboto',sans-serif;font-weight:500">Modern</div>
+          <div class="text-cell active" style="font-family:'Inter',sans-serif;font-weight:500">Simple</div>
+        </div>
+        <div class="text-row">
+          <div class="text-cell" style="font-family:'Oswald',sans-serif;font-weight:500">Bold</div>
+          <div class="text-cell" style="font-family:'Inria Serif',serif;font-style:italic">Elegant</div>
+        </div>
+        <div class="text-row">
+          <div class="text-cell" style="font-family:'Orbitron',sans-serif;font-weight:500;font-size:13px">Futuristic</div>
+          <div class="text-cell" style="font-family:'Comic Relief',cursive">Playful</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Add QR -->
+    <div class="qr-row">
+      <span class="qr-label">Add QR</span>
+      <div class="toggle" onclick="this.classList.toggle('on')">
+        <div class="toggle-thumb"></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- Video Frame -->
+    <div class="video-frame-wrapper">
+    <div class="video-frame">
+      <!-- Instagram post (left) -->
+      <div class="instagram-post">
+        <img src="https://www.figma.com/api/mcp/asset/e6a42412-4d07-499a-8214-613ca8cca552" alt="Instagram post" />
+      </div>
+
+      <!-- Content (right) -->
+      <div class="video-content">
+        <div class="brand-logo">
+          <img src="https://www.figma.com/api/mcp/asset/94324691-88d7-40da-8d08-2ecff50a3c41" alt="Hiya logo" />
+        </div>
+        <div class="video-list">
+          <div>Made for ages 2–12 — Age-appropriate ingredients to support growing minds and bodies</div>
+          <div>No sugar. No gummy — Sweetened naturally with monk fruit in kid approved flavors</div>
+          <div>Developed with pediatricians &amp; nutritionists — Science-backed formulas</div>
+          <div>Works for every kid — Free from the top 9 allergens, with clean, non-toxic ingredients</div>
+        </div>
+      </div>
+    </div>
+    </div>
+
+    <!-- Alert -->
+    <div class="alert">
+      <span class="material-symbols-rounded">info</span>
+      <span class="alert-text">CTV allows only 15, 30 or 60 sec.</span>
+    </div>
+
+    <!-- Timeline Panel -->
+    <div class="timeline-panel">
+
+      <!-- Actions row -->
+      <div class="timeline-actions">
+        <div class="timeline-actions-left">
+          <button class="icon-btn">
+            <span class="material-symbols-rounded">play_arrow</span>
+          </button>
+          <div class="time-display">
+            <span class="time-current">00:00</span>
+            <span class="time-total">/ 00:30</span>
+          </div>
+        </div>
+        <button class="btn-split">
+          <span class="material-symbols-rounded">content_cut</span>
+          Split
+        </button>
+      </div>
+
+      <!-- Ruler -->
+      <div class="ruler-full">
+        <div class="ruler-segments" style="display:flex;align-items:center;width:100%;gap:0">
+          <span class="ruler-time">0s</span>
+          <div style="flex:1;display:flex;align-items:center;justify-content:space-evenly;padding:0 4px">
+            <div class="ruler-mark"></div>
+            <div class="ruler-mark"></div>
+            <div class="ruler-mark"></div>
+            <div class="ruler-mark"></div>
+          </div>
+          <span class="ruler-time">5s</span>
+          <div style="flex:1;display:flex;align-items:center;justify-content:space-evenly;padding:0 4px">
+            <div class="ruler-mark"></div>
+            <div class="ruler-mark"></div>
+            <div class="ruler-mark"></div>
+            <div class="ruler-mark"></div>
+          </div>
+          <span class="ruler-time">15s</span>
+          <div style="flex:1;display:flex;align-items:center;justify-content:space-evenly;padding:0 4px">
+            <div class="ruler-mark"></div>
+            <div class="ruler-mark"></div>
+            <div class="ruler-mark"></div>
+            <div class="ruler-mark"></div>
+          </div>
+          <span class="ruler-time">20s</span>
+          <div style="flex:1;display:flex;align-items:center;justify-content:space-evenly;padding:0 4px">
+            <div class="ruler-mark"></div>
+            <div class="ruler-mark"></div>
+            <div class="ruler-mark"></div>
+            <div class="ruler-mark"></div>
+          </div>
+          <span class="ruler-time">25s</span>
+          <div style="flex:1;display:flex;align-items:center;justify-content:space-evenly;padding:0 4px">
+            <div class="ruler-mark"></div>
+            <div class="ruler-mark"></div>
+            <div class="ruler-mark"></div>
+            <div class="ruler-mark"></div>
+          </div>
+          <span class="ruler-time">30s</span>
+        </div>
+      </div>
+
+      <!-- Timing line with layers -->
+      <div style="position:relative">
+        <div class="timing-line">
+          <!-- Text layer 1 -->
+          <div class="layer-row">
+            <div class="layer-chip blue">
+              <div class="resize-handle resize-blue"></div>
+              <span class="material-symbols-rounded" style="font-size:16px;color:var(--gray-900)">title</span>
+              <span class="layer-text">Made for ages 2–12 — Age-appropriate ingredients to support growing minds and bodies</span>
+              <div class="resize-handle resize-blue"></div>
+            </div>
+          </div>
+          <!-- Text layer 2 -->
+          <div class="layer-row">
+            <div class="layer-chip blue">
+              <div class="resize-handle resize-blue"></div>
+              <span class="material-symbols-rounded" style="font-size:16px;color:var(--gray-900)">title</span>
+              <span class="layer-text">No sugar. No gummy — Sweetened naturally with monk fruit in kid approved flavors</span>
+              <div class="resize-handle resize-blue"></div>
+            </div>
+          </div>
+          <!-- Text layer 3 -->
+          <div class="layer-row">
+            <div class="layer-chip blue">
+              <div class="resize-handle resize-blue"></div>
+              <span class="material-symbols-rounded" style="font-size:16px;color:var(--gray-900)">title</span>
+              <span class="layer-text">Developed with pediatricians &amp; nutritionists — Science-backed formulas</span>
+              <div class="resize-handle resize-blue"></div>
+            </div>
+          </div>
+          <!-- Image layer (offset) -->
+          <div class="layer-row">
+            <div class="layer-chip warning">
+              <div class="resize-handle resize-warning"></div>
+              <span class="material-symbols-rounded" style="font-size:16px;color:var(--gray-900)">image</span>
+              <span class="layer-text">Image name</span>
+              <div class="resize-handle resize-warning"></div>
+            </div>
+          </div>
+          <!-- Video layer (wide, offset) -->
+          <div class="layer-row" style="align-items:stretch">
+            <div class="layer-chip green" style="height:24px">
+              <div class="resize-handle resize-green"></div>
+              <div class="resize-handle resize-green"></div>
+            </div>
+          </div>
+        </div>
+        <!-- Playhead -->
+        <div class="playhead"></div>
+      </div>
+
+      <!-- Clips row -->
+      <div class="clips-row">
+        <div class="clip-chip active">
+          <div class="clip-thumb">
+            <img src="https://www.figma.com/api/mcp/asset/e6a42412-4d07-499a-8214-613ca8cca552" alt="clip" />
+          </div>
+          <span class="clip-name">Clip Name</span>
+          <span class="clip-more"><span class="material-symbols-rounded">more_vert</span></span>
+        </div>
+        <div class="clip-chip inactive">
+          <div class="clip-thumb">
+            <img src="https://www.figma.com/api/mcp/asset/e6a42412-4d07-499a-8214-613ca8cca552" alt="clip" />
+          </div>
+          <span class="clip-name">Clip Name 2</span>
+          <span class="clip-more"><span class="material-symbols-rounded">more_vert</span></span>
+        </div>
+        <button class="btn-add-clip">
+          <span class="material-symbols-rounded">add</span>
+          Add CLip
+        </button>
+      </div>
+
+    </div><!-- /timeline-panel -->
+
+  </main>
+</div>
+
+</body>
+</html>
